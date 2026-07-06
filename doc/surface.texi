@@ -1,0 +1,93 @@
+@node Surface
+@chapter Surface Module
+
+A surface is the destination for drawing operations — in this binding,
+in-memory bitmap images that can be exported to PNG.
+
+Full C API reference:
+@uref{https://www.cairographics.org/manual/cairo-cairo-surface-t.html}.
+
+@example
+(use-modules (cairog))
+@end example
+
+@menu
+* Surface Procedures::
+* Surface Format Constants::
+@end menu
+
+@node Surface Procedures
+@section Procedures
+
+@deffn Procedure cairo-image-surface-create format width height
+Creates an in-memory image surface of the given pixel format and
+dimensions.  @var{format} is one of the symbols listed in
+@ref{Surface Format Constants}.
+
+Corresponds to
+@uref{https://www.cairographics.org/manual/cairo-Image-Surfaces.html#cairo-image-surface-create,
+cairo_image_surface_create}.
+
+@example
+(cairo-image-surface-create 'argb32 800 600)
+@end example
+@end deffn
+
+@deffn Procedure cairo-surface-destroy surface
+Decrements the reference count on @var{surface}.  The surface is freed
+when the count reaches zero.  Call this once you are done drawing.
+
+Corresponds to
+@uref{https://www.cairographics.org/manual/cairo-cairo-surface-t.html#cairo-surface-destroy,
+cairo_surface_destroy}.
+@end deffn
+
+@deffn Procedure cairo-surface-status surface
+Returns the current error status of @var{surface} as a @code{cairo-status}
+symbol, e.g.@: @code{'success} for a healthy surface.
+
+Corresponds to
+@uref{https://www.cairographics.org/manual/cairo-cairo-surface-t.html#cairo-surface-status,
+cairo_surface_status}.
+@end deffn
+
+@deffn Procedure cairo-surface-write-to-png surface filename
+Writes the surface contents to a PNG file at @var{filename}.  Returns a
+@code{cairo-status} symbol; @code{'success} on success.
+
+Corresponds to
+@uref{https://www.cairographics.org/manual/cairo-PNG-Support.html#cairo-surface-write-to-png,
+cairo_surface_write_to_png}.
+
+@example
+(cairo-surface-write-to-png surface "/tmp/output.png")
+@end example
+@end deffn
+
+@node Surface Format Constants
+@section Format Constants
+
+Pixel formats for @code{cairo-image-surface-create}, from
+@uref{https://www.cairographics.org/manual/cairo-Image-Surfaces.html#cairo-format-t,
+cairo_format_t}:
+
+@table @code
+@item 'argb32
+32-bit ARGB with pre-multiplied alpha.
+@item 'rgb24
+32-bit RGB, no alpha.
+@item 'a8
+8-bit alpha channel only.
+@item 'a1
+1-bit alpha channel only.
+@item 'rgb16-565
+16-bit RGB.
+@item 'rgb30
+30-bit RGB.
+@item 'rgb96f
+96-bit RGB, floating-point.
+@item 'rgba128f
+128-bit RGBA, floating-point.
+@item 'invalid
+Invalid format (error sentinel).
+@end table

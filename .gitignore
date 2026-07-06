@@ -1,0 +1,30 @@
+*~
+*.scm~
+*.scm#*
+.#*.scm
+
+*.log
+*.trs
+
+# Autotools generated files
+/Makefile
+/Makefile.in
+/configure
+/config.status
+/config.log
+/aclocal.m4
+/test-suite.log
+/pre-inst-env
+build-aux/
+autom4te.cache/
+
+# Compiled Guile objects
+*.go
+
+# Texinfo generated files
+doc/version.texi
+doc/.dirstamp
+doc/stamp-vti
+doc/*.info
+doc/*.html
+doc/*.pdf

@@ -1,0 +1,50 @@
+name: Documentation
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            guile-3.0 guile-3.0-dev \
+            libcairo2-dev \
+            autoconf automake pkg-config texinfo
+
+      - name: Bootstrap and configure
+        run: |
+          ./bootstrap
+          ./configure
+
+      - name: Generate version.texi
+        run: make doc/version.texi
+
+      - name: Build HTML manual
+        run: |
+          mkdir -p site
+          makeinfo --html --no-split --css-ref=https://www.gnu.org/software/gnulib/manual.css \
+            -o site/index.html doc/cairog.texi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - uses: actions/deploy-pages@v4
+        id: deployment

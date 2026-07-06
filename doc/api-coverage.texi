@@ -1,0 +1,31 @@
+@node API Coverage
+@chapter API Coverage
+
+All bindings are accessible via the single top-level module:
+
+@example
+(use-modules (cairog))
+@end example
+
+Full C API reference: @uref{https://www.cairographics.org/manual/}.
+
+@table @asis
+@item Core
+@uref{https://www.cairographics.org/manual/cairo-Version-Information.html,
+Version information}
+
+@item Surface
+@uref{https://www.cairographics.org/manual/cairo-Image-Surfaces.html,
+Image surfaces},
+@uref{https://www.cairographics.org/manual/cairo-PNG-Support.html,
+PNG support},
+@uref{https://www.cairographics.org/manual/cairo-cairo-surface-t.html,
+surface lifecycle} (create/destroy/status)
+
+@item Context
+@uref{https://www.cairographics.org/manual/cairo-cairo-t.html,
+Drawing context} (lifecycle, save/restore, source, operator, line
+width), paint/fill/stroke verbs,
+@uref{https://www.cairographics.org/manual/cairo-Paths.html,
+path construction} (move-to, line-to, rectangle, arc, close-path)
+@end table
